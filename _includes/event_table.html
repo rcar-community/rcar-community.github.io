@@ -1,0 +1,53 @@
+<div class="event-table-wrap">
+
+  <div class="event-year-buttons">
+    <button class="year-btn year-btn--all" data-year="all">All</button>
+    {% assign years = site.data.sh_events | map: "year" | uniq | sort | reverse %}
+    {% for y in years %}
+      <button class="year-btn" data-year="{{ y }}">{{ y }}</button>
+    {% endfor %}
+  </div>
+
+  <table class="event-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Event Name</th>
+        <th>Activities</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for event in site.data.sh_events %}
+        {% if event.show_in_table != false %}
+          <tr class="event-row" data-year="{{ event.year }}">
+            <td>{{ event.date }}</td>
+            <td>
+              {% if event.url and event.url != "" %}
+                <a href="{{ event.url }}" target="_blank">{{ event.name }}</a>
+              {% else %}
+                {{ event.name }}
+              {% endif %}
+            </td>
+            <td>
+	      <div class="event-activities">
+                {% for item in event.activities %}
+                  {% if item.popup and item.popup.src and item.popup.src != "" %}
+                    <a class="popup-trigger"
+                      href="#"
+		      data-type="{{ item.popup.type }}"
+                      data-src="{{ item.popup.src }}">{{ item.text }}</a>
+                  {% elsif item.url and item.url != "" %}
+                    <a href="{{ item.url }}" target="_blank">{{ item.text }}</a>
+                  {% else %}
+                    {{ item.text }}
+                  {% endif %}
+                {% endfor %}
+	      </div>
+            </td>
+	  </tr>
+	{% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>

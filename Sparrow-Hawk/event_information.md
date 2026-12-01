@@ -8,25 +8,20 @@ breadcrumbs:
     url: /Sparrow-Hawk/index.html
   - name: Event Information
     url: /Sparrow-Hawk/event_information.html
+right_links: sh_right_links
 use_toc: true
+use_event_table: true
+use_popup: true
 ---
 
 ## Introduction
 
 This is event information page for Sparrow Hawk.
 
+## Latest Event Information
+
+{% include latest_event_gallery.html %}
+
 ## Event Information
 
-|Date         |Event Name                               |
-|-------------|-----------------------------------------|
-|2025/10/07   |[Design Solution Forum 2025][DSF2025]    |
-|2025/12/08-10|[Open Source Summit Japan 2025][OSSJ2025]|
-|2026/01/21-23|[Automotive World 2026][AW2026]          |
-|2026/03/10-12|[Embedded World 2026][EW2026]            |
-|2026/04/08-10|[Japan IT Week][ITW2026]                 |
-
-[DSF2025]: <https://dsforum.jp/2025/>
-[OSSJ2025]: <https://events.linuxfoundation.org/archive/2025/open-source-summit-japan/>
-[AW2026]: <https://www.automotiveworld.jp/tokyo/ja-jp/about/previous.html>
-[EW2026]: <https://www.embedded-world.de/en>
-[ITW2026]: <https://www.japan-it.jp/spring/en-gb.html>
+{% include event_table.html %}

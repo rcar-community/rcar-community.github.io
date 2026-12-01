@@ -138,6 +138,8 @@ Flow control: None
 
 ### Caution
 
+<!-- Comment: Please keep the content of the Caution section unchanged, as a link to this section is included in the document provided with the Sparrow Hawk board. -->
+
 1. Hot! Do not touch R-Car V4H (main chip) directly. Fan must be installed to prevent R-Car V4H overheating and failure.
    * Correct Installation
    * ![FAN OK](../images/FAN_OK.webp)

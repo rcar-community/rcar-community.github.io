@@ -1,0 +1,263 @@
+- date: "2025-07-09/2025-07-10"
+  start_date: "2025-05-09"
+  end_date: "2025-07-10"
+  year: "2025"
+  name: "AGL AMM"
+  url: "https://events.linuxfoundation.org/agl-amm-summer/"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection and Semantic Segmentation"
+  latest: true
+
+- date: "2025-10-07"
+  start_date: "2025-08-07"
+  end_date: "2025-10-07"
+  year: "2025"
+  name: "Design Solution Forum 2025"
+  url: "https://dsforum.jp/2025/"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection and Semantic Segmentation"
+  latest: true
+
+- date: "2025-12-08/2025-12-10"
+  start_date: "2025-10-08"
+  end_date: "2025-12-10"
+  year: "2025"
+  name: "Open Source Summit Japan 2025"
+  url: "https://events.linuxfoundation.org/archive/2025/open-source-summit-japan/"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection and Semantic Segmentation"
+  latest: true
+
+- date: "2026-01-21/2026-01-23"
+  start_date: "2025-11-21"
+  end_date: "2026-01-23"
+  year: "2026"
+  name: "Automotive World 2026"
+  url: "https://www.automotiveworld.jp/tokyo/ja-jp/about/previous.html"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of Object Detection and Semantic Segmentation"
+  latest: true
+
+- date: "2026-02-27/2026-02-28"
+  start_date: "2025-12-27"
+  end_date: "2026-02-28"
+  year: "2026"
+  name: "Open Source Conference 2026 Tokyo/Spring"
+  url: "https://event.ospn.jp/osc2026-spring/"
+  image: ""
+  desc: ""
+  activities:
+    - text: ""
+  latest: true
+
+- date: "2026-03-10/2026-03-12"
+  start_date: "2026-01-12"
+  end_date: "2026-03-12"
+  year: "2026"
+  name: "Embedded World 2026"
+  url: "https://www.embedded-world.de/en"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection"
+      popup:
+        type: "image"
+        src: "/images/20260310_EmbeddedWorld2026.jpg"
+  latest: true
+
+- date: "2026-04-08/2026-04-10"
+  start_date: "2026-02-08"
+  end_date: "2026-04-10"
+  year: "2026"
+  name: "Japan IT Week"
+  url: "https://www.japan-it.jp/spring/en-gb.html"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection"
+      popup:
+        type: "image"
+        src: "/images/20260408_JapanITWeek.JPG"
+  latest: true
+
+- date: "2026-04-22/2026-04-23"
+  start_date: "2026-02-22"
+  end_date: "2026-04-23"
+  year: "2026"
+  name: "COVESA AMM"
+  url: "https://www.eventleaf.com/e/ammporto"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Debian on Sparrow Hawk"
+      popup:
+        type: "image"
+        src: "/images/20260422_COVESAAMM.jpg"
+  latest: true
+
+- date: "2026-05-13/2026-05-14"
+  start_date: "2026-03-13"
+  end_date: "2026-05-14"
+  year: "2026"
+  name: "AGL AMM"
+  url: "https://events.linuxfoundation.org/agl-amm/"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Debian on Sparrow Hawk"
+      popup:
+        type: "image"
+        src: "/images/20260513_AGLAMM.jpg"
+  latest: true
+
+- date: "2026-05-18/2026-05-20"
+  start_date: "2026-03-18"
+  end_date: "2026-05-20"
+  year: "2026"
+  name: "Open Source Summit North America"
+  url: "https://events.linuxfoundation.org/open-source-summit-north-america/"
+  image: ""
+  desc: ""
+  activities:
+    - text: ""
+  latest: true
+
+- date: "2026-06-02/2026-06-05"
+  start_date: "2026-04-02"
+  end_date: "2026-06-05"
+  year: "2026"
+  name: "COMPUTEX TAIPEI"
+  url: "https://my.computex.biz/2026/show/Info.aspx?content=registrationInfoForForeign"
+  image: ""
+  desc: ""
+  activities:
+    - text: ""
+  latest: true
+
+- date: "2026-06-23"
+  start_date: "2026-04-23"
+  end_date: "2026-06-23"
+  year: "2026"
+  name: "TOPPERS Project／TOPPERS Conference 2026"
+  url: "https://www.toppers.jp/conference.html"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of Dual OS demo with R-Car V4H"
+  latest: true
+
+- date: "2026-06-27"
+  start_date: "2026-04-27"
+  end_date: "2026-06-27"
+  year: "2026"
+  name: "Open Source Conference 2026 Hokkaido"
+  url: "https://event.ospn.jp/osc2026-do/"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of"
+    - text: "SoDeV Reference Demo"
+      popup:
+        - type: "image"
+        - src: ""
+    - text: "and"
+    - text: "SoC"
+      popup:
+        - type: "image"
+        - src: ""
+  latest: true
+
+- date: "2026-07-17"
+  start_date: "2026-05-17"
+  end_date: "2026-07-17"
+  year: "2026"
+  name: "eSOL Technology Forum 2026"
+  url: "https://www.esol.co.jp/seminar/seminar_364.html"
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "eXRP enterprise Godot"
+      popup:
+        type: "image"
+        src: "/images/20260717_eSOLTechnologyForum2026.JPG"
+  latest: true
+
+- date: "2026-09-08"
+  start_date: "2026-09-08"
+  end_date: "2026-09-08"
+  year: "2026"
+  name: "Renesas Tech Day Tokyo"
+  url: ""
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection"
+      popup:
+        type: "image"
+        src: "/images/20260908_RenesasTechDayTokyo.jpg"
+  latest: true
+
+- date: "2026-10-06"
+  start_date: "2026-10-06"
+  end_date: "2026-10-06"
+  year: "2026"
+  name: "Renesas Tech Day Nagoya"
+  url: ""
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection"
+      popup:
+        type: "image"
+        src: "/images/20261006_RenesasTechDayNagoya.jpg"
+  latest: true
+
+- date: "2026-10-16"
+  start_date: "2026-10-16"
+  end_date: "2026-10-16"
+  year: "2026"
+  name: "Renesas Tech Day Taiwan"
+  url: ""
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Object Detection"
+      popup:
+        type: "image"
+        src: "/images/20261016_RenesasTechDayTaiwan.jpg"
+  latest: true
+
+- date: "2026-11-17"
+  start_date: "2026-11-17"
+  end_date: "2026-11-17"
+  year: "2026"
+  name: "Renesas Tech Day Osaka"
+  url: ""
+  image: ""
+  desc: ""
+  activities:
+    - text: "Exhibit demo of "
+    - text: "Image Captioning"
+      popup:
+        type: "image"
+        src: "/images/20261117_RenesasTechDayOsaka.jpg"
+  latest: true

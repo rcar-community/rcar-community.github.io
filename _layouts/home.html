@@ -2,10 +2,18 @@
 layout: default
 ---
 <link rel="stylesheet" href="{{ '/css/home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/css/mobile.css' | relative_url }}">
 {% if page.use_toc %}
 <script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>
 {% endif %}
+{% if page.use_event_table %}
+<script src="{{ '/assets/js/event_table.js' | relative_url }}" defer></script>
+{% endif %}
+{% if page.use_popup %}
+<script src="{{ '/assets/js/popup.js' | relative_url }}" defer></script>
+{% endif %}
 <script src="{{ '/assets/js/header.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/mobile-nav.js' | relative_url }}" defer></script>
 
 <header class="site-header">
   <div class="site-header-title">R-Car Community</div>
