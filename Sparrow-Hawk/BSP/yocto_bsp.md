@@ -44,14 +44,18 @@ Download the OS image from GitHub
 * BSP(either of the following BSP)
    * In case of BSP: [core-image-minimal-sparrow-hawk.rootfs.wic.gz](https://github.com/rcar-community/meta-sparrow-hawk/releases/download/v2026-10-30/core-image-minimal-sparrow-hawk.rootfs.wic.gz)
       * For Linux users, you can download the OS image using the following command.
+
       ```bash
       wget -c https://github.com/rcar-community/meta-sparrow-hawk/releases/download/v2026-10-30/core-image-minimal-sparrow-hawk.rootfs.wic.gz
       ```
+      {: data-filename="Host PC"}
    * In case of BSP + 3D Graphics: [core-image-weston-sparrow-hawk.rootfs.wic.gz](https://github.com/rcar-community/meta-sparrow-hawk/releases/download/v2026-10-30/core-image-weston-sparrow-hawk.rootfs.wic.gz)
       * For Linux users, you can download the OS image using the following command.
+
       ```bash
       wget -c https://github.com/rcar-community/meta-sparrow-hawk/releases/download/v2026-10-30/core-image-weston-sparrow-hawk.rootfs.wic.gz
       ```
+      {: data-filename="Host PC"}
 
 ---
 
@@ -60,16 +64,19 @@ Download the OS image from GitHub
 git clone https://github.com/rcar-community/meta-sparrow-hawk -b scarthgap
 cd meta-sparrow-hawk
 ```
+{: data-filename="Host PC"}
 
 **In case of BSP:**
 ```bash
 ./build.sh
 ```
+{: data-filename="Host PC"}
 
 **In case of BSP + 3D Graphics:**
 ```bash
 ./build.sh --weston
 ```
+{: data-filename="Host PC"}
 
 The OS image is created in the following directory.
 * In case of BSP: core-image-minimal-sparrow-hawk.rootfs.wic.gz
@@ -78,6 +85,8 @@ The OS image is created in the following directory.
 ```bash
 ls ./build/build-sparrow-hawk/tmp/deploy/images/sparrow-hawk/
 ```
+{: data-filename="Host PC"}
+
 {%- endcapture -%}
 {% include multi-tabs.html id="prepare-os-image"
                            labels="Download OS image|Build OS image"
@@ -94,11 +103,13 @@ Select the boot device.
      ```bash
      gzip -cd core-image-minimal-sparrow-hawk.rootfs.wic.gz | sudo dd of=<device file> bs=1M status=progress && sync
      ```
+     {: data-filename="Host PC"}
      ex) gzip -cd core-image-minimal-sparrow-hawk.rootfs.wic.gz | sudo dd of=/dev/sdi bs=1M status=progress && sync
    * **In case of BSP + 3D Graphics**
      ```bash
      gzip -cd core-image-weston-sparrow-hawk.rootfs.wic.gz | sudo dd of=<device file> bs=1M status=progress && sync
      ```
+     {: data-filename="Host PC"}
      ex) gzip -cd core-image-weston-sparrow-hawk.rootfs.wic.gz | sudo dd of=/dev/sdi bs=1M status=progress && sync
 
 * Windows case
@@ -122,15 +133,18 @@ The image is written from a Linux host PC in the same way as the microSD card.
    ```bash
    lsblk
    ```
+   {: data-filename="Host PC"}
 3. Write the OS image to the device.
    * **In case of BSP:**
      ```bash
      gzip -cd core-image-minimal-sparrow-hawk.rootfs.wic.gz | sudo dd of=<device file> bs=1M status=progress && sync
      ```
+     {: data-filename="Host PC"}
    * **In case of BSP + 3D Graphics**
      ```bash
      gzip -cd core-image-weston-sparrow-hawk.rootfs.wic.gz | sudo dd of=<device file> bs=1M status=progress && sync
      ```
+     {: data-filename="Host PC"}
 4. Connect the device to Sparrow Hawk.
    * USB storage device: {% include hover-image.html text="USB6" img="/images/USB6.webp" %}
    * NVMe M.2 SSD: {% include hover-image.html text="CN5" img="/images/CN5.webp" %} (insert it before powering on)
@@ -152,28 +166,34 @@ This is needed only if the U-Boot version displayed at boot is older than the on
      ```bash
      run update_loader_from_mmc
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
    * USB storage device
      ```bash
      run update_loader_from_usb
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
    * NVMe M.2 SSD
      ```bash
      run update_loader_from_nvme
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
 3. Enter the U-Boot shell again and reset the environment to default as shown below. The environment saved by `saveenv` before overrides the default environment of the new loader and hides the commands such as `bootcmd_xxx`.
    ```bash
    env default -a
    saveenv
    reset
    ```
+   {: data-filename="Sparrow Hawk (U-Boot console)"}
 
 Note:
 * `env default -a` resets all U-Boot environment variables, including your own settings such as `bootcmd` and `ethaddr`. Please set them again if necessary.
+* Running `saveenv` overwrites all saved environment variables. Any existing configuration will be lost. Run `printenv` beforehand and keep a copy of your current settings.
 * `update_loader_from_usb` and `update_loader_from_nvme` use PCIe. If the device is not found, please see [Troubleshooting of USB/NVMe M.2 SSD boot](#troubleshooting-of-usb-nvme-boot) in [Tips](#tips).
 * If `update_loader_from_xxx` is not defined (the loader is older than the v2026-04-13 release), insert the microSD card and use the following command instead of step 2.
-  ```plaintext
+  ```bash
   load mmc 0:1 ${loadaddr} flash.bin && sf probe && sf update ${loadaddr} 0 ${filesize} && reset
   ```
+  {: data-filename="Sparrow Hawk (U-Boot console)"}
 * If flashing fails and U-Boot no longer boots, please try the recovery procedure. Please see [Loader recovery procedure in Sparrow Hawk page](/Sparrow-Hawk/index.html#loader-recovery-procedure).
 
 ### How to boot
@@ -191,14 +211,18 @@ Note:
      ```bash
      run bootcmd_mmc0
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
    * USB storage device
      ```bash
      run bootcmd_usb0
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
    * NVMe M.2 SSD
      ```bash
      run bootcmd_nvme0
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
+
 7. If command and environment is correct, Linux kernel log will output.
 8. Log in using the following login ID.
    * sparrow-hawk login: root
@@ -217,6 +241,10 @@ setenv bootcmd "run bootcmd_mmc0"  # Replace with bootcmd_usb0 or bootcmd_nvme0 
 saveenv
 reset  # Execute this only the first time
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
+
+Note: 
+* Running `saveenv` overwrites all saved environment variables. Any existing configuration will be lost. Run `printenv` beforehand and keep a copy of your current settings.
 
 #### Boot options
 
@@ -234,6 +262,7 @@ ex) Use Argon FAN HAT
 setenv fan argon40
 run bootcmd_mmc0
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 
 ## How to Check Functions
 
@@ -269,18 +298,20 @@ Note:
 Loop back
 1. Connect the following pins of {% include hover-image.html text="CONN2" img="/images/CONN2.webp" %}: Connect Pin1(CAN1L) - Pin2(CAN0L) and Pin5(CAN1H) - Pin6(CAN0H)
 
-* ![CAN]({{ '/images/CAN.webp' | relative_url }})
+* ![CAN1]({{ '/images/CAN1.webp' | relative_url }}){: .small-img }
+* ![CAN2]({{ '/images/CAN2.webp' | relative_url }}){: .small-img }
 
 2. Execute following commands on Linux:
-```bash
-ip link set can0 up type can restart-ms 100 bitrate 1000000 dbitrate 5000000 fd on
-ip link set can1 up type can restart-ms 100 bitrate 1000000 dbitrate 5000000 fd on
-candump can0 -n 16 &
-cangen can1 -I i -L i -D i -f -n 16
-candump can1 -n 16 &
-cangen can0 -I i -L i -D i -f -n 16
-```
 {:start="2"}
+   ```bash
+   ip link set can0 up type can restart-ms 100 bitrate 1000000 dbitrate 5000000 fd on
+   ip link set can1 up type can restart-ms 100 bitrate 1000000 dbitrate 5000000 fd on
+   candump can0 -n 16 &
+   cangen can1 -I i -L i -D i -f -n 16
+   candump can1 -n 16 &
+   cangen can0 -I i -L i -D i -f -n 16
+   ```
+   {: data-filename="Sparrow Hawk"}
 
 ### Audio
 
@@ -312,38 +343,51 @@ cangen can0 -I i -L i -D i -f -n 16
      amixer set "Mixin Left Mic 1" on
      amixer set "Mixin Right Mic 1" on
      ```
+     {: data-filename="Sparrow Hawk"}
+
 * Test function
    1. Only Playback test (3 times) [{% include hover-image.html text="CONN3" img="/images/CONN3.webp" %}]
       ```bash
       speaker-test -c 2 -l 3 -t wav -W /usr/share/sounds/alsa/
       ```
+      {: data-filename="Sparrow Hawk"}
    * ![Playback]({{ '/images/playback.webp' | relative_url }})
    2. Only Recording test (5sec) [{% include hover-image.html text="CONN3" img="/images/CONN3.webp" %} or {% include hover-image.html text="CONN4" img="/images/CONN4.webp" %} or ‘{% include hover-image.html text="CONN3" img="/images/CONN3.webp" %} and {% include hover-image.html text="CONN4" img="/images/CONN4.webp" %}’]
       ```bash
       arecord -D hw:0,0 -t wav -d 5 -c 2 -r 48000 -f S16_LE > audio.wav
       ```
+      {: data-filename="Sparrow Hawk"}
    * ![Recording]({{ '/images/recording.webp' | relative_url }})
-   * If you want to check audio.wav, execute following command.
-     ```
-     aplay audio.wav
-     ```
+
+       If you want to check audio.wav, execute following command.
+
+       ```bash
+       aplay audio.wav
+       ```
+       {: data-filename="Sparrow Hawk"}
+
    3. Recording and Playback test (5sec) [{% include hover-image.html text="CONN3" img="/images/CONN3.webp" %} or ‘{% include hover-image.html text="CONN3" img="/images/CONN3.webp" %}+{% include hover-image.html text="CONN4" img="/images/CONN4.webp" %}’]
       ```bash
       arecord -D hw:0,0 -t wav -d 5 -c 2 -r 48000 -f S16_LE | aplay
       ```
+      {: data-filename="Sparrow Hawk"}
    * ![Recording and Playback]({{ '/images/recording_playback.webp' | relative_url }})
+   {:start="1"}
 
 ### GPIO
 
 Toggle GP2\_12(Pin11 on Pin Header)
 1. Connect LED or Oscilloscope to the board
    * ex) LED
-   * ![LED]({{ '/images/LED.webp' | relative_url }})
+   * ![GPIO top view]({{ '/images/GPIO_top.webp' | relative_url }}){: .small-img }
+   * ![GPIO side view]({{ '/images/GPIO_side.webp' | relative_url }}){: .small-img }
+   * ![GPIO connection view]({{ '/images/GPIO_connection.webp' | relative_url }}){: .small-img } 
       * Please install a resistor to prevent damage to the LED. In the Connection image, it is used a 1kΩ resistor.
 2. Execute following command
    ```bash
    python3 /usr/bin/example-apps/toggle_gpio_GP2_12.py
    ```
+   {: data-filename="Sparrow Hawk"}
 
 For more examples, please see also [https://github.com/brgl/libgpiod/raw/refs/heads/master/bindings/python/examples](https://github.com/brgl/libgpiod/raw/refs/heads/master/bindings/python/examples)
 
@@ -354,6 +398,8 @@ For more examples, please see also [https://github.com/brgl/libgpiod/raw/refs/he
   i2cdetect -y -r 3
   i2cdetect -y -r 4
   ```
+  {: data-filename="Sparrow Hawk"}
+
   Since I2C bus numbers 3 and 4 are assigned to the External IO, execute the above command.
 
    * I2C pin assignment
@@ -384,12 +430,16 @@ For more examples, please see also [https://github.com/brgl/libgpiod/raw/refs/he
      60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
      70: -- -- -- -- -- -- -- --
      ```
+     {: data-filename="Sparrow Hawk"}
+
    * i2cset: control FAN speed
      ```bash
      root@sparrow-hawk:# i2cset -y 3 0x01a 0x00 # 0%
      root@sparrow-hawk:# i2cset -y 3 0x01a 0x32 # 50%
      root@sparrow-hawk:# i2cset -y 3 0x01a 0x64 # 100%
      ```
+     {: data-filename="Sparrow Hawk"}
+
       * Argon FAN HAT: [https://argon40.com/en-jp/products/argon-fan-hat](https://argon40.com/en-jp/products/argon-fan-hat)
 
 * Please search i2c-tools to use other commands(i2cdump, i2cget, i2cset, i2ctransfer).
@@ -428,17 +478,16 @@ For more examples, please see also [https://github.com/brgl/libgpiod/raw/refs/he
 
 Loop back
 1. Connect UART TX and RX(pin 8 and pin 10) on PinHeader.
-
-* ![UART]({{ '/images/UART.webp' | relative_url }})
-
+* ![UART side view]({{ '/images/UART_side.webp' | relative_url }}){: .small-img }
+* ![UART connection view]({{ '/images/UART_connection.webp' | relative_url }}){: .small-img }
 2. Execute following commands:
-```bash
-stty -F /dev/ttySC2 -echo
-cat /dev/ttySC2 &
-echo Hello > /dev/ttySC2 && sleep 1
-killall cat
-```
-{:start="2"}
+   ```bash
+   stty -F /dev/ttySC2 -echo
+   cat /dev/ttySC2 &
+   echo Hello > /dev/ttySC2 && sleep 1
+   killall cat
+   ```
+   {: data-filename="Sparrow Hawk"}
 
 ### Thermal
 
@@ -447,6 +496,8 @@ killall cat
   cat /sys/class/thermal/thermal_zone*/temp
   # ex.) 55000 # (Unit is millicelsius => 55.000 °C)
   ```
+  {: data-filename="Sparrow Hawk"}
+
 * Thermal throttling
 
   | CA76 core temp | function                   |
@@ -476,6 +527,7 @@ killall cat
   ```bash
   dmesg | grep nvme
   ```
+  {: data-filename="Sparrow Hawk"}
 
    * Output example
      ```plaintext
@@ -503,7 +555,9 @@ so at this stage the image may appear dark and features such as auto-focus are n
    * The board connector has 22 pins, so you need to prepare a pitch conversion cable.
    * When using the Raspberry Pi Camera V2, the following cable is required.
       * [https://www.raspberrypi.com/products/camera-cable/](https://www.raspberrypi.com/products/camera-cable/)
-   * ![Camera cable]({{ '/images/camera_cable.webp' | relative_url }})
+   * ![Pi Camera connector side]({{ '/images/PiCamera_connector.webp' | relative_url }}){: .small-img }
+   * ![Pi Camera camera side]({{ '/images/PiCamera_camera.webp' | relative_url }}){: .small-img }
+   * ![Pi Camera back side]({{ '/images/PiCamera_back.webp' | relative_url }}){: .small-img }
 2. Boot Linux referring to step 6 of [How to boot](#how-to-boot). The connected device is detected automatically.
 3. Test camera. Select a test method from the following tabs.
 
@@ -525,10 +579,12 @@ A display is required.
   ```bash
   ifconfig
   ```
+  {: data-filename="Host PC"}
   If you cannot find inet, please execute the following command on Sparrow Hawk.
   ```bash
   ifconfig xxx <sparrow_hawk_ip_address>
   ```
+  {: data-filename="Host PC"}
   ex) ifconfig end0 192.168.10.2
 * Please execute the following command on Linux PC.
   ```bash
@@ -536,6 +592,7 @@ A display is required.
   pipx install git+https://gitlab.freedesktop.org/camera/camshark.git
   camshark root@<sparrow_hawk_ip_address>
   ```
+  {: data-filename="Host PC"}
   ex) camshark root@192.168.10.2
 * To switch the camera device when two cameras are connected, follow these steps.
 * ![Camshark]({{ '/images/Camshark.webp' | relative_url }})
@@ -563,7 +620,9 @@ Raspberry Pi Touch Display 2: [https://www.raspberrypi.com/products/touch-displa
 1. Setup
    * Connect Raspberry Pi Touch Display 2 cable to the {% include hover-image.html text="J4" img="/images/J4.webp" %} connector.
    * Connect the Power (red wire) to pin 2 of {% include hover-image.html text="CN7" img="/images/CN7.webp" %} and the Ground (black wire) to pin 6 of {% include hover-image.html text="CN7" img="/images/CN7.webp" %}.
-   * ![Pi Display]({{ '/images/PiDisplay.jpg' | relative_url }})
+   * ![Pi Display display site]({{ '/images/PiDisplay_display.webp' | relative_url }}){: .small-img }
+   * ![Pi Display pin site]({{ '/images/PiDisplay_pin.webp' | relative_url }}){: .small-img }
+   * ![Pi Display connector view]({{ '/images/PiDisplay_connector.webp' | relative_url }}){: .small-img }
 2. Boot Linux referring to step 6 of [How to boot](#how-to-boot). The connected device is detected automatically.
 3. Display will work correctly after booting.
 
@@ -587,6 +646,7 @@ For the details of the connection, refer to the manual of each product.
   echo 2 > /sys/class/hwmon/hwmon4/pwm1_enable
   echo 150 > /sys/class/hwmon/hwmon4/pwm1
   ```
+  {: data-filename="Sparrow Hawk"}
   \#1 ~ 255 is acceptable but low speeds are not recommended from thermal perspective.
 
 ### GPU
@@ -602,19 +662,23 @@ For the details of the connection, refer to the manual of each product.
      ```bash
      weston-simple-egl
      ```
+     {: data-filename="Sparrow Hawk"}
    * OpenGL ES benchmark (glmark2)
      ```bash
      glmark2-es2-wayland
      ```
+     {: data-filename="Sparrow Hawk"}
    * Vulkan (vkcube)
      ```bash
      vkcube
      ```
+     {: data-filename="Sparrow Hawk"}
 3. Press Ctrl+C on the serial console to stop each application.
 4. To check OpenCL, execute `clinfo` on the serial console. The GPU is available if the platform and the device are listed as follows.
    ```bash
    clinfo
    ```
+   {: data-filename="Sparrow Hawk"}
    ```text
    Number of platforms                               1
      Platform Name                                   PowerVR
@@ -643,6 +707,7 @@ setenv ethaddr
 setenv serverip
 setenv ipaddr
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 
 Then, select the device to flash and execute the command.
 
@@ -651,6 +716,7 @@ Then, select the device to flash and execute the command.
 ```bash
 tftp ${loadaddr} <image file with gzipped> && gzwrite mmc 0 ${loadaddr} ${filesize}
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 ex.) tftp ${loadaddr} core-image-minimal-sparrow-hawk.rootfs.wic.gz && gzwrite mmc 0 ${loadaddr} ${filesize}
 
 ---
@@ -661,6 +727,7 @@ pci e
 usb start
 tftp ${loadaddr} <image file with gzipped> && gzwrite usb 0 ${loadaddr} ${filesize}
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 ex.) tftp ${loadaddr} core-image-minimal-sparrow-hawk.rootfs.wic.gz && gzwrite usb 0 ${loadaddr} ${filesize}
 
 **Note:**
@@ -674,6 +741,7 @@ pci e
 nvme scan
 tftp ${loadaddr} <image file with gzipped> && gzwrite nvme 0 ${loadaddr} ${filesize}
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 ex.) tftp ${loadaddr} core-image-minimal-sparrow-hawk.rootfs.wic.gz && gzwrite nvme 0 ${loadaddr} ${filesize}
 
 **Note:**
@@ -690,6 +758,7 @@ Please run the following command on your board. Rootfs is expanded to use whole 
 expand-rootfs.sh
 reboot
 ```
+{: data-filename="Sparrow Hawk"}
 
 ### Troubleshooting of USB/NVMe M.2 SSD boot {#troubleshooting-of-usb-nvme-boot}
 
@@ -710,6 +779,7 @@ Write the PCIe firmware by either of the following methods.
      ```bash
      run flash_pcie_fw_to_qspi_from_mmc
      ```
+     {: data-filename="Sparrow Hawk (U-Boot console)"}
 
 **Condition 2: The environment variables for loading the PCIe firmware are set in U-Boot.**
 
@@ -725,6 +795,7 @@ Check them on U-Boot shell. If they are not displayed, they are not set.
 ```bash
 printenv renesas_rcar_gen4_load_firmware
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 
 The environment saved by `saveenv` in the previous version overrides the default environment, so the variables may be missing even after the loader is updated. Reset the environment to default as shown below.
 ```bash
@@ -732,9 +803,27 @@ env default -a
 saveenv
 reset
 ```
+{: data-filename="Sparrow Hawk (U-Boot console)"}
 
 **Note:**
 * **`env default -a` resets all U-Boot environment variables, including your own settings such as `bootcmd` and `ethaddr`. Please set them again if necessary.**
+
+### Checking system information
+
+Use the following commands to check the system information.
+
+* OS and Linux kernel information
+
+  ```bash
+  hostnamectl
+  ```
+  {: data-filename="Host PC"}
+
+* BSP version and build information
+  ```bash
+  cat /etc/bspinfo
+  ```
+  {: data-filename="Host PC"}
 
 ## Known Issues
 
