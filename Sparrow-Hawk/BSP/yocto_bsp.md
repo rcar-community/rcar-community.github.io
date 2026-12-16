@@ -300,6 +300,7 @@ Loop back
 
 * ![CAN1]({{ '/images/CAN1.webp' | relative_url }}){: .small-img }
 * ![CAN2]({{ '/images/CAN2.webp' | relative_url }}){: .small-img }
+* ![Pin Number and Signal of CAN]({{ '/images/CAN_PinNumber-Signal.webp' | relative_url }}){: .small-img }
 
 2. Execute following commands on Linux:
 {:start="2"}
@@ -389,7 +390,23 @@ Toggle GP2\_12(Pin11 on Pin Header)
    ```
    {: data-filename="Sparrow Hawk"}
 
-For more examples, please see also [https://github.com/brgl/libgpiod/raw/refs/heads/master/bindings/python/examples](https://github.com/brgl/libgpiod/raw/refs/heads/master/bindings/python/examples)
+* For more examples, please see also [https://github.com/brgl/libgpiod/raw/refs/heads/master/bindings/python/examples](https://github.com/brgl/libgpiod/raw/refs/heads/master/bindings/python/examples)
+
+* Sparrow Hawk GPIO Pin Mapping Table
+
+  | Sparrow Hawk Signal Name | gpiochip | line |
+  |--------------------------|----------|------|
+  | GP0_07_IO6               | 0        | 7    |
+  | GP0_11_IO16              | 0        | 11   |
+  | GP2_12_IO17              | 2        | 12   |
+  | GP2_06_IO22              | 2        | 6    |
+  | GP2_04_IO23              | 2        | 4    |
+  | GP1_25_IO24              | 1        | 25   |
+  | GP1_26_IO25              | 1        | 26   |
+  | GP1_27_IO26              | 1        | 27   |
+  | GP2_05_IO27              | 2        | 5    |
+
+* ![GPIO pin mapping]({{ '/images/GPIO_PinMapping.webp' | relative_url }}){: .small-img }
 
 ### I2C
 
@@ -636,7 +653,7 @@ For the details of the connection, refer to the manual of each product.
 ### Pi Active Cooler
 
 * Connect Raspberry Pi Active Cooler to the {% include hover-image.html text="J3" img="/images/J3.webp" %}connector.
-* ![Pi Active Cooler]({{ '/images/PiActiveCooler.webp' | relative_url }})
+* ![Pi Active Cooler]({{ '/images/PiActiveCooler.webp' | relative_url }}){: .small-img }
    * Raspberry Pi Active Cooler: [https://www.raspberrypi.com/products/active-cooler/](https://www.raspberrypi.com/products/active-cooler/)
 * The thermal pad is not aligned with the R-Car V4H Chip. Please reposition the thermal pad to match the location of the R-Car V4H Chip.
 * ![thermal pad]({{ '/images/thermal_pad.webp' | relative_url }})
